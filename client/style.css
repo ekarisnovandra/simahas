@@ -1,0 +1,547 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #1f4e79 0, #0f172a 40%, #020617 100%);
+    margin: 0;
+    padding: 0;
+    color: #0f172a;
+}
+
+/* HEADER */
+
+.header {
+    background: rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-title {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.header a {
+    color: #facc15;
+    text-decoration: none;
+    margin-left: 16px;
+    font-size: 14px;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* MAIN LAYOUT */
+
+.page {
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 16px 40px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(16,185,129,0.15));
+    border-radius: 18px;
+    padding: 24px 24px 28px;
+    color: #e5e7eb;
+    box-shadow: 0 20px 40px rgba(15,23,42,0.9);
+    border: 1px solid rgba(148,163,184,0.25);
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.hero-text p {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15,23,42,0.8);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(148,163,184,0.4);
+}
+
+.hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 999px;
+}
+
+.hero-highlight {
+    font-weight: 600;
+    color: #facc15;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+}
+
+.button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(15,23,42,0.7);
+}
+
+.button.secondary {
+    background: transparent;
+    border: 1px solid rgba(148,163,184,0.6);
+    color: #e5e7eb;
+}
+
+.button.secondary:hover {
+    background: rgba(15,23,42,0.7);
+}
+
+/* GRID CARD JENIS PEMILIHAN */
+
+.section-title {
+    color: #e5e7eb;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: rgba(15,23,42,0.9);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid rgba(148,163,184,0.4);
+    box-shadow: 0 10px 25px rgba(15,23,42,0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header {
+    margin-bottom: 12px;
+}
+
+.card-title {
+    color: #e5e7eb;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* KANDIDAT GRID */
+
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.candidate-card {
+    background: rgba(15,23,42,0.95);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(148,163,184,0.5);
+    box-shadow: 0 18px 35px rgba(15,23,42,0.95);
+    display: flex;
+    flex-direction: column;
+}
+
+.candidate-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56%; /* 16:9 ratio */
+    overflow: hidden;
+}
+
+.candidate-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.candidate-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: #e5e7eb;
+    border: 1px solid rgba(148,163,184,0.7);
+}
+
+.candidate-body {
+    padding: 14px 14px 16px;
+}
+
+.candidate-name {
+    color: #e5e7eb;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.candidate-text {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0 0 4px;
+}
+
+/* ALERTS */
+
+.alert {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.alert.success {
+    background: #022c22;
+    color: #bbf7d0;
+    border: 1px solid #22c55e;
+}
+
+.alert.error {
+    background: #450a0a;
+    color: #fecaca;
+    border: 1px solid #ef4444;
+}
+
+/* FORMS */
+
+.form-card {
+    background: rgba(15,23,42,0.95);
+    border-radius: 16px;
+    padding: 22px 20px 24px;
+    max-width: 420px;
+    margin: 40px auto;
+    border: 1px solid rgba(148,163,184,0.5);
+    box-shadow: 0 20px 40px rgba(15,23,42,1);
+    color: #e5e7eb;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #4b5563;
+    margin-top: 4px;
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+table th, table td {
+    border: 1px solid rgba(31,41,55,0.8);
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+}
+
+table td {
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+}
+
+/* LINKS */
+
+a.link-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #9ca3af;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+a.link-back:hover {
+    color: #e5e7eb;
+}
+
+/* --- PAGE CENTER (LOGIN & HASIL) --- */
+.page-center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-center .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CARD KHUSUS LOGIN / HASIL */
+.form-card {
+    background: rgba(15,23,42,0.96);
+    border-radius: 20px;
+    padding: 40px 40px 44px;
+    max-width: 640px;   /* lebih lebar */
+    width: 100%;
+    border: 1px solid rgba(148,163,184,0.6);
+    box-shadow: 0 30px 70px rgba(15,23,42,1);
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+.form-card h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+.result-card {
+    background: rgba(15,23,42,0.96);
+    border-radius: 20px;
+    padding: 36px 40px 40px;
+    max-width: 1100px;  /* hampir full tengah layar */
+    width: 100%;
+    margin: 40px auto;
+    border: 1px solid rgba(148,163,184,0.6);
+    box-shadow: 0 30px 70px rgba(15,23,42,1);
+    color: #e5e7eb;
+    font-size: 15px;
+}
+
+.result-card h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.result-card table {
+    font-size: 15px;
+}
+
+.result-card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* table di halaman hasil */
+.result-card table th,
+.result-card table td {
+    border: 1px solid rgba(31,41,55,0.9);
+}
+
+.result-card table th {
+    background: rgba(15,23,42,1);
+    color: #e5e7eb;
+}
+
+.result-card table td {
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+}
+
+/* Hero card di index: diperkecil & di-center */
+.hero {
+    max-width: 700px !important;    /* lebar kotak, bisa kamu kecilin lagi misal 800 / 700 */
+    margin: 250px auto 32px !important; /* auto = center, ada jarak atas & bawah */
+    padding: 75px 40px !important;  /* tinggi kotak, kalau mau lebih “kotak” naikin jadi 48 */
+    border-radius: 30px !important; /* sudut lebih tumpul */
+}
+
+.button {
+    white-space: nowrap;   /* cegah patah baris */
+}
+
+.hero-text h1 {
+    margin: 0 0 4px;      /* buang jarak atas, sisain dikit di bawah */
+    font-size: 32px;      /* bebas atur */
+}
+
+.hero-text h2 {
+    margin: 0 0 12px;     /* rapetin ke h1 */
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.button {
+    font-weight: 600;
+    padding: 10px 18px;
+}
+
+.card img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* ====== KARTU PASANGAN CALON ====== */
+
+.candidate-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.candidate-card {
+    background: rgba(15,23,42,0.96);
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid rgba(148,163,184,0.4);
+    box-shadow: 0 30px 70px rgba(15,23,42,1);
+    display: flex;
+    flex-direction: column;
+}
+
+.candidate-image-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.candidate-image {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+
+/* kalau ada CSS lama yang sembunyiin img, ini yang override */
+.candidate-card img {
+    opacity: 1 !important;
+    display: block !important;
+}
+
+.candidate-tag {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.9);
+    color: #e5e7eb;
+    font-size: 11px;
+    border: 1px solid rgba(148,163,184,0.6);
+}
+
+.candidate-body {
+    color: #e5e7eb;
+}
+
+.candidate-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.candidate-text {
+    font-size: 14px;
+    margin: 2px 0;
+    color: #cbd5f5;
+}
+
+.candidate-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
