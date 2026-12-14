@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 class Client
 {
-    private $api_url = "http://192.168.56.2/pemilihan/server/server.php";
+    private $api_url = "http://10.90.141.202/pemilihan/server/server.php";
 
     public function get($aksi, $params = [])
     {

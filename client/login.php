@@ -3,78 +3,85 @@ session_start();
 include "Client.php";
 $client = new Client();
 
-// Kalau sudah login, langsung lempar ke beranda
+if (!function_exists('e')) {
+    function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+}
+
 if (isset($_SESSION['id_mahasiswa'])) {
     header("Location: index.php");
     exit;
 }
 
-$pesan  = "";
-$status = "";
+$pesan = "";
 
-// HANYA baca $_POST kalau method-nya POST
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-
-    // ambil data POST dengan default string kosong
     $nim      = isset($_POST['nim']) ? $_POST['nim'] : '';
     $password = isset($_POST['password']) ? $_POST['password'] : '';
 
-    $data = [
+    $result = $client->post("login", [
         "nim"      => $nim,
-        "password" => $password
-    ];
-
-    $result = $client->post("login", $data);
+        "password" => $password,
+    ]);
 
     if (isset($result['status']) && $result['status'] === "ok") {
         $_SESSION['id_mahasiswa'] = $result['id_mahasiswa'];
         $_SESSION['nama']         = $result['nama'];
         header("Location: index.php");
         exit;
-    } else {
-        $pesan  = $result['pesan'] ?? "NIM atau password salah";
-        $status = "gagal";
     }
+
+    $pesan = $result['pesan'] ?? "NIM atau password salah";
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Login Mahasiswa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login: SIMAHAS</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page page-center">
-    <div class="header">
-        <div class="header-title">Sistem Informasi Pemilihan Mahasiswa</div>
-    </div>
+<div class="auth-shell">
+    <main class="auth-main">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="4"/>
+                        <path d="M8.5 12.4l2.3 2.3 4.7-5"/>
+                    </svg>
+                </span>
+                <div>
+                    <h1 class="auth-title">Masuk ke SIMAHAS</h1>
+                    <p class="auth-sub">Sistem Pemilihan Mahasiswa</p>
+                </div>
+            </div>
 
-    <div class="container">
-        <div class="form-card">
-            <h2>Login Mahasiswa</h2>
+            <?php if ($pesan !== ""): ?>
+                <div class="alert alert-error" role="alert"><?php echo e($pesan); ?></div>
+            <?php endif; ?>
 
-            <?php if (!empty($pesan)) { ?>
-                <div class="alert error"><?php echo $pesan; ?></div>
-            <?php } ?>
+            <form method="POST" class="form-body">
+                <div class="field">
+                    <label for="nim">NIM</label>
+                <input type="text" id="nim" name="nim" placeholder="Masukkan NIM Anda" autocomplete="username" value="<?php echo e($_POST['nim'] ?? ''); ?>" required>
+                </div>
 
-            <form method="POST">
-                <label>NIM</label>
-                <input type="text" name="nim" required>
+                <div class="field">
+                    <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                </div>
 
-                <label>Password</label>
-                <input type="password" name="password" required>
-
-                <button type="submit" class="button" style="margin-top:16px;">Masuk</button>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:6px;">Masuk</button>
             </form>
 
-            <p style="margin-top:16px; font-size:13px;">
-                Belum punya akun?
-                <a href="register.php" style="color:#60a5fa; text-decoration:none;">
-                    Daftar sebagai pemilih
-                </a>
+            <p class="auth-foot">
+                Belum punya akun? <a href="register.php">Daftar sebagai pemilih</a>
             </p>
         </div>
-    </div>
+    </main>
 </div>
+<script src="app.js" defer></script>
 </body>
 </html>
